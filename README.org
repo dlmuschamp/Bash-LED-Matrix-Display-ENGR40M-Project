@@ -7,8 +7,8 @@ A physical pushbutton starts, pauses, and resumes monitoring.
 
 * Demonstration
 
-Frames from the original =Lab3BCPUMonitor.mp4= (6 min 26 s), cropped only
-for readability. Timestamps refer to that recording, not a new hardware test.
+Frames from the original =Lab3BCPUMonitor.mp4= (6 min 26 s), cropped
+for readability.
 
 ** Hardware and firmware upload (0:46)
 
@@ -32,11 +32,42 @@ The sketch path shown is the original recording's name, before this repo's renam
 
 [[file:docs/images/cpu-bars-01m36s.jpg]]
 
-The LED columns show different bar heights while the laptop's monitoring
-session remains running. In the code, Bash maps CPUs 0-7 to these columns,
-and Arduino firmware refreshes the LED pattern. This frame shows the visible
-output of that host-to-hardware path, not a calibrated CPU-percentage test.
-A still image does not establish update rate or verify pause/resume behavior.
+Each column represents one of CPUs 0-7, with taller bars indicating higher
+usage. Bash calculates the per-core load and sends LED coordinates over USB
+serial, while the Arduino continuously multiplexes the matrix to display
+the resulting pattern.
+
+* Hardware construction and wiring
+
+Photos and diagram crops from =Lab3AFinished_Full.pdf=. Lab 3A provided the
+LED-array hardware used for the Lab 3B CPU display.
+
+** Assembled board, front and back
+
+[[file:docs/images/lab3a-board-front-back.jpg]]
+
+The component side shows the controller, 64 LEDs, eight row-switching
+transistors, and column resistors assembled on the course-provided PCB.
+The reverse side shows the solder joints and jumper connections.
+(Source: PDF pages 14-15.)
+
+** Row-driver circuit
+
+[[file:docs/images/lab3a-row-driver.png]]
+
+The lab's circuit figure, with wiring annotations, illustrates p-channel
+MOSFETs switching the LED rows from the 5 V supply and resistors limiting
+column current. The firmware selects one row at a time and sets the column
+outputs to produce the displayed pattern. (Source: PDF page 6.)
+
+** Physical wiring layout
+
+[[file:docs/images/lab3a-wiring-layout.png]]
+
+The annotated 2x2 section maps that circuit onto PCB holes: the 5 V and ground
+rails, transistor gate/source/drain connections, column resistors, and
+Arduino outputs. This wiring pattern extends across the 8x8 matrix.
+(Source: PDF page 8.)
 
 * Layout
 

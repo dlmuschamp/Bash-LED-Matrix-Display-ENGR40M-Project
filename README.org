@@ -5,6 +5,39 @@ ENGR 40M Lab 3B, Spring 2026. A Linux laptop sends per-core CPU usage to
 an Arduino Uno, which displays eight vertical bars on an 8x8 LED matrix.
 A physical pushbutton starts, pauses, and resumes monitoring.
 
+* Demonstration
+
+Frames from the original =Lab3BCPUMonitor.mp4= (6 min 26 s), cropped only
+for readability. Timestamps refer to that recording, not a new hardware test.
+
+** Hardware and firmware upload (0:46)
+
+[[file:docs/images/hardware-00m46s.jpg]]
+
+The assembled 8x8 matrix and USB-connected controller are visible together.
+Behind them, the host terminal identifies =/dev/ttyUSB0= and shows the selected
+sketch's compilation output. This connects the physical build to the Bash
+upload workflow, before the LED bars appear.
+
+** Successful startup (0:56)
+
+[[file:docs/images/startup-00m56s.jpg]]
+
+The terminal reports successful compilation/flashing, then
+=Sync successful. Arduino is ready!= and =Monitoring started!=. These messages
+show the host reaching the serial-handshake and initial button-start stages.
+The sketch path shown is the original recording's name, before this repo's rename.
+
+** CPU bars on the physical display (1:36)
+
+[[file:docs/images/cpu-bars-01m36s.jpg]]
+
+The LED columns show different bar heights while the laptop's monitoring
+session remains running. In the code, Bash maps CPUs 0-7 to these columns,
+and Arduino firmware refreshes the LED pattern. This frame shows the visible
+output of that host-to-hardware path, not a calibrated CPU-percentage test.
+A still image does not establish update rate or verify pause/resume behavior.
+
 * Layout
 
 - =host/cpu_usage_monitor.sh=: Linux monitoring and serial interface.

@@ -5,15 +5,22 @@ ENGR 40M Lab 3B, Spring 2026. A Linux laptop sends per-core CPU usage to
 an Arduino Uno, which displays eight vertical bars on an 8x8 LED matrix.
 A physical pushbutton starts, pauses, and resumes monitoring.
 
+* Layout
+
+- =host/cpu_usage_monitor.sh=: Linux monitoring and serial interface.
+- =firmware/cpu_usage_display/cpu_usage_display.ino=: Arduino sketch, kept
+  inside a matching sketch directory.
+- =archive/=: local restored originals and downloads, excluded from Git.
+
 * What runs where
 
-- *Linux / Bash:* [[file:BASH_ARDUINO_CPU_DISPLAY_PROJECT.sh][Host script]] discovers the board, lets the user select
+- *Linux / Bash:* [[file:host/cpu_usage_monitor.sh][Host script]] discovers the board, lets the user select
   firmware with =fzf=, and compiles/uploads it with =arduino-cli=. It calculates
   CPU utilization from changes in =/proc/stat= counters using parallel
   subshells, maps percentages to LED coordinates, and sends serial commands.
   A background listener receives button events and shares run/pause state
   with the main loop through a temporary file.
-- *Arduino / C++:* [[file:ARDUINO_LED_MATRIX_CONTROLLER/ARDUINO_LED_MATRIX_CONTROLLER.ino][LED matrix controller]] stores the LED pattern, continuously
+- *Arduino / C++:* [[file:firmware/cpu_usage_display/cpu_usage_display.ino][LED matrix controller]] stores the LED pattern, continuously
   multiplexes eight rows through GPIO, and parses incoming LED commands.
   It debounces the A5 pushbutton with a 50 ms stability window and sends
   button events back to Bash. CPU measurements and bar-height calculations
@@ -27,8 +34,8 @@ USB serial runs at 115200 baud with newline-delimited messages:
 
 Requires Linux, Bash, =arduino-cli= with Arduino Uno support, =fzf=, serial-port
 access, and the wired matrix/button matching the sketch's pin definitions.
-From this repository, run =bash BASH_ARDUINO_CPU_DISPLAY_PROJECT.sh=, select
-the controller sketch, then press the button to begin.
+From this repository, run =bash host/cpu_usage_monitor.sh=, select
+=firmware/cpu_usage_display/cpu_usage_display.ino=, then press the button to begin.
 
 * Scope
 

@@ -7,11 +7,12 @@ A physical pushbutton starts, pauses, and resumes monitoring.
 
 * Splash screen
 
-#+attr_html: :alt Splash screen: original Bash ASCII title card in neon orange on a dark background
+#+attr_html: :alt Splash screen: 3D Bash ASCII lettering in neon orange on a dark background
 [[file:docs/images/splash-screen.png]]
 
-The host script's original ASCII title card, rendered in neon orange for
-this preview. The terminal version remains unchanged. Regenerate with
+The host script's 3D ASCII lettering, rendered in neon orange with the
+underscore filler removed for this README preview. The terminal version
+remains unchanged. Regenerate with
 =python3 docs/render-splash.py= (requires Pillow and IBM Plex Mono, or pass
 a monospace TrueType font path as the first argument).
 

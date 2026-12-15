@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the host's literal title card without running hardware-facing code.
+"""Render a README-only title card without running hardware-facing code.
 
 Requires Pillow and a monospace TrueType font. Run from any directory:
     python3 docs/render-splash.py [path/to/monospace.ttf]
@@ -12,7 +12,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'host/cpu_usage_monitor.sh').read_text()
 art = source.split("cat << 'title'\n", 1)[1].split('\ntitle', 1)[0]
-lines = [line.rstrip() for line in art.splitlines()]
+# Underscores fill the negative space, not the slash-built 3D lettering.
+# Replace rather than delete them to preserve the original character alignment.
+lines = [line.replace('_', ' ').rstrip() for line in art.splitlines()]
 font_path = sys.argv[1] if len(sys.argv) > 1 else '/usr/share/fonts/TTF/IBMPlexMono-Regular.ttf'
 font = ImageFont.truetype(font_path, 24)
 line_height = 32

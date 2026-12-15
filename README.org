@@ -5,6 +5,16 @@ ENGR 40M Lab 3B, Spring 2026. A Linux laptop sends per-core CPU usage to
 an Arduino Uno, which displays eight vertical bars on an 8x8 LED matrix.
 A physical pushbutton starts, pauses, and resumes monitoring.
 
+* Splash screen
+
+#+attr_html: :alt Splash screen: original Bash ASCII title card in neon orange on a dark background
+[[file:docs/images/splash-screen.png]]
+
+The host script's original ASCII title card, rendered in neon orange for
+this preview. The terminal version remains unchanged. Regenerate with
+=python3 docs/render-splash.py= (requires Pillow and IBM Plex Mono, or pass
+a monospace TrueType font path as the first argument).
+
 * Demonstration
 
 Frames from the original =Lab3BCPUMonitor.mp4= (6 min 26 s), cropped
